@@ -153,4 +153,86 @@ describe('Presentation Components', () => {
     expect(screen.getByText(/Ministry of Statistics and Programme Implementation/i)).toBeInTheDocument();
     expect(screen.getByText('₹5 crore')).toBeInTheDocument();
   });
+
+  it('WhyPrioritizedSection renders Financial risk card with Indian Rupee icon and 25% weight', async () => {
+    const { WhyPrioritizedSection } = await import('../components/detail/WhyPrioritizedSection');
+    const mockRisk: any = {
+      dimensions: {
+        Financial: {
+          dimension_name: 'Financial',
+          weight: 25.0,
+          available: true,
+          score: 99.0,
+          assessable_families: ['FINANCIAL_BENCHMARK'],
+          contributing_families: ['FINANCIAL_BENCHMARK'],
+        },
+      },
+      active_substantive_families: ['FINANCIAL_BENCHMARK'],
+      ml_observation_present: false,
+    };
+    const { container } = render(<WhyPrioritizedSection risk={mockRisk} />);
+    expect(screen.getByText('Financial')).toBeInTheDocument();
+    expect(screen.getByText('Weight: 25%')).toBeInTheDocument();
+    expect(screen.getByText('Cost pattern is unusual compared with similar works.')).toBeInTheDocument();
+    const rupeeIcon = container.querySelector('.lucide-indian-rupee');
+    expect(rupeeIcon).toBeInTheDocument();
+    const dollarIcon = container.querySelector('.lucide-dollar-sign');
+    expect(dollarIcon).not.toBeInTheDocument();
+  });
+
+  it('LocalizedPeerBenchmarkCard renders Phase 2 demonstration district benchmark', async () => {
+    const { LocalizedPeerBenchmarkCard } = await import('../components/detail/LocalizedPeerBenchmarkCard');
+    const mockBenchmark: any = {
+      work_id: 'WS/MP18058/2025-2026/161044',
+      sanction_amount: 4946073.0,
+      state: 'Gujarat',
+      ida: 'VADODARA(DISTRICT COLLECTOR VADODARA_IDA)',
+      district: 'VADODARA',
+      work_category: 'Normal/Others',
+      peer_level: 'DISTRICT_CATEGORY',
+      peer_area: 'VADODARA',
+      comparable_works_count: 58,
+      peer_median: 428850.0,
+      cost_deviation_percentage: 1053.33,
+      state_peer_count: 1371,
+      state_peer_median: 298985.0,
+      state_cost_deviation_percentage: 1554.29,
+      is_demo_feature: true,
+      disclaimer: 'Phase 2 demonstration — does not change current Priority Score',
+    };
+
+    render(<LocalizedPeerBenchmarkCard benchmark={mockBenchmark} />);
+    expect(screen.getByText('Localized Peer Benchmark')).toBeInTheDocument();
+    expect(screen.getByText('Phase 2 Demonstration')).toBeInTheDocument();
+    expect(screen.getByText(/Does not affect current Priority Score/i)).toBeInTheDocument();
+    expect(screen.getByText('VADODARA')).toBeInTheDocument();
+    expect(screen.getByText('58 works')).toBeInTheDocument();
+    expect(screen.getAllByText('+1053.3%').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('District + Work Category')).toBeInTheDocument();
+  });
+
+  it('LocalizedPeerBenchmarkCard renders fallback alert when district peers insufficient', async () => {
+    const { LocalizedPeerBenchmarkCard } = await import('../components/detail/LocalizedPeerBenchmarkCard');
+    const mockBenchmark: any = {
+      work_id: 'WS/FALLBACK/001',
+      sanction_amount: 500000.0,
+      state: 'Sikkim',
+      district: 'Mangan',
+      work_category: 'Normal/Others',
+      peer_level: 'STATE_CATEGORY_FALLBACK',
+      peer_area: 'Sikkim (Statewide Fallback)',
+      comparable_works_count: 12,
+      peer_median: 450000.0,
+      cost_deviation_percentage: 11.11,
+      state_peer_count: 12,
+      state_peer_median: 450000.0,
+      state_cost_deviation_percentage: 11.11,
+      is_demo_feature: true,
+      disclaimer: 'Phase 2 demonstration — does not change current Priority Score',
+    };
+
+    render(<LocalizedPeerBenchmarkCard benchmark={mockBenchmark} />);
+    expect(screen.getByText('State + Work Category (Fallback)')).toBeInTheDocument();
+    expect(screen.getByText(/Local district cohort had fewer than 5 comparable works/i)).toBeInTheDocument();
+  });
 });

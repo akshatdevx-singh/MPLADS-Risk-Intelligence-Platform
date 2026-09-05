@@ -18,6 +18,7 @@ from backend.models.api_schemas import (
     WorkRiskResponse,
     CategorizedSignalsResponse,
     SearchResponse,
+    LocalizedBenchmarkDetail,
 )
 from backend.services.risk_repository import repository
 
@@ -132,6 +133,19 @@ def get_work_risk(
 ):
     """Fetches full risk profile and explanation for a canonical work."""
     return repository.get_work_risk(work_id)
+
+
+@router.get(
+    "/works/{work_id:path}/local-benchmark",
+    response_model=LocalizedBenchmarkDetail,
+    summary="Phase 2 Demonstration: Localized Administrative District Peer Benchmark",
+    description="Returns experimental localized administrative district peer benchmark (Phase 2 demonstration)."
+)
+def get_localized_benchmark(
+    work_id: str = Path(..., description="Canonical Work ID"),
+):
+    """Returns localized administrative district benchmark for a canonical work."""
+    return repository.get_localized_benchmark(work_id)
 
 
 # ==============================================================================

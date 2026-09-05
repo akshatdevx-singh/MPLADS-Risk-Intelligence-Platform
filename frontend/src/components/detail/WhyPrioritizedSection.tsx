@@ -1,6 +1,6 @@
 import React from 'react';
 import type { WorkRiskResponse, CategorizedSignalsResponse, SignalDetail } from '../../api/types';
-import { DollarSign, Clock, Activity, Cpu, ShieldAlert } from 'lucide-react';
+import { IndianRupee, Clock, Activity, Cpu, ShieldAlert } from 'lucide-react';
 
 interface WhyPrioritizedSectionProps {
   risk: WorkRiskResponse;
@@ -48,7 +48,7 @@ export const WhyPrioritizedSection: React.FC<WhyPrioritizedSectionProps> = ({
       signalName: typeof activeSig === 'string' ? activeSig : (activeSig?.signal_type || 'PEER_COST_DEVIATION'),
       dimensionScore: finDim?.score,
       weight: finDim?.weight ?? 25,
-      icon: DollarSign,
+      icon: IndianRupee,
       accentColor: 'text-[#0B3D62]',
     });
   }

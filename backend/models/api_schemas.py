@@ -139,6 +139,26 @@ class WorkMetadata(BaseModel):
     evidence_image_available: bool
 
 
+class LocalizedBenchmarkDetail(BaseModel):
+    """Phase 2 demonstration: localized administrative district peer benchmark."""
+    work_id: str
+    sanction_amount: Optional[float] = None
+    state: Optional[str] = None
+    ida: Optional[str] = None
+    district: Optional[str] = None
+    work_category: Optional[str] = None
+    peer_level: str  # DISTRICT_CATEGORY, STATE_CATEGORY_FALLBACK, INSUFFICIENT_PEER_DATA
+    peer_area: Optional[str] = None
+    comparable_works_count: Optional[int] = None
+    peer_median: Optional[float] = None
+    cost_deviation_percentage: Optional[float] = None
+    state_peer_count: Optional[int] = None
+    state_peer_median: Optional[float] = None
+    state_cost_deviation_percentage: Optional[float] = None
+    is_demo_feature: bool = True
+    disclaimer: str = "Phase 2 demonstration — does not change current Priority Score"
+
+
 class WorkRiskResponse(BaseModel):
     """Complete Stage 5B risk intelligence profile and explanation for a work."""
     work_id: str
@@ -157,6 +177,7 @@ class WorkRiskResponse(BaseModel):
     dependency_graph_components: List[DependencyGraphComponent]
     contributing_families: Dict[str, EvidenceFamilyContribution]
     top_signals_summary: List[str] = Field(default_factory=list)
+    localized_benchmark: Optional[LocalizedBenchmarkDetail] = None
 
 
 # ==============================================================================

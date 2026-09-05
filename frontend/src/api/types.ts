@@ -210,6 +210,25 @@ export interface EvidenceFamilyContribution {
   fired_signals: FiredSignalSummary[];
 }
 
+export interface LocalizedBenchmarkDetail {
+  work_id: string;
+  sanction_amount?: number | null;
+  state?: string | null;
+  ida?: string | null;
+  district?: string | null;
+  work_category?: string | null;
+  peer_level: 'DISTRICT_CATEGORY' | 'STATE_CATEGORY_FALLBACK' | 'INSUFFICIENT_PEER_DATA';
+  peer_area?: string | null;
+  comparable_works_count?: number | null;
+  peer_median?: number | null;
+  cost_deviation_percentage?: number | null;
+  state_peer_count?: number | null;
+  state_peer_median?: number | null;
+  state_cost_deviation_percentage?: number | null;
+  is_demo_feature: boolean;
+  disclaimer: string;
+}
+
 export interface WorkRiskResponse {
   work_id: string;
   metadata: WorkMetadata;
@@ -227,6 +246,7 @@ export interface WorkRiskResponse {
   dependency_graph_components: DependencyGraphComponent[];
   contributing_families: Record<string, EvidenceFamilyContribution>;
   top_signals_summary: string[];
+  localized_benchmark?: LocalizedBenchmarkDetail | null;
 }
 
 // ==============================================================================

@@ -19,6 +19,7 @@ from collections import defaultdict
 from typing import Dict, List, Optional, Any, Tuple
 import pandas as pd
 from fastapi import HTTPException
+from backend.services.localized_benchmark import localized_benchmark_service
 
 
 class RiskIntelligenceRepository:
@@ -82,6 +83,9 @@ class RiskIntelligenceRepository:
         if len(wm_df) != 26081:
             raise ValueError(f"works_master.csv row count mismatch: expected 26,081, got {len(wm_df)}")
         self.artifact_stats["works_master.csv"] = {"available": True, "rows": len(wm_df)}
+        
+        # Fit Phase 2 localized peer benchmarking service (in-memory read-only)
+        localized_benchmark_service.fit_from_dataframe(wm_df)
 
         # 2. Load monitoring_signals.csv
         ms_path = os.path.join(self.features_dir, "monitoring_signals.csv")
@@ -387,7 +391,15 @@ class RiskIntelligenceRepository:
             "dependency_graph_components": detail_rec["dependency_graph_components"],
             "contributing_families": detail_rec["contributing_families"],
             "top_signals_summary": detail_rec.get("top_signals_summary", []),
+            "localized_benchmark": localized_benchmark_service.calculate_work_benchmark(work_id),
         }
+
+    def get_localized_benchmark(self, work_id: str) -> Dict[str, Any]:
+        """Returns Phase 2 localized administrative district peer benchmark for a work."""
+        self.ensure_ready()
+        if work_id not in self.master_by_id:
+            raise HTTPException(status_code=404, detail=f"Work with ID '{work_id}' not found")
+        return localized_benchmark_service.calculate_work_benchmark(work_id)
 
     def get_work_signals(self, work_id: str) -> Dict[str, Any]:
         """Returns disaggregated Stage 3 and Stage 4B signals for a work."""

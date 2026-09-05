@@ -5,6 +5,7 @@ import { WorkIdentityHeader } from '../components/detail/WorkIdentityHeader';
 import { PriorityScoreCard } from '../components/detail/PriorityScoreCard';
 import { CoverageWarningBanner } from '../components/detail/CoverageWarningBanner';
 import { DimensionCardsGrid } from '../components/detail/DimensionCardsGrid';
+import { LocalizedPeerBenchmarkCard } from '../components/detail/LocalizedPeerBenchmarkCard';
 import { WhyPrioritizedSection } from '../components/detail/WhyPrioritizedSection';
 import { DependencyGraphVisualizer } from '../components/detail/DependencyGraphVisualizer';
 import { CategorizedSignalsList } from '../components/detail/CategorizedSignalsList';
@@ -106,7 +107,10 @@ export const WorkDetailPage: React.FC = () => {
       {/* 5. Five Core Dimension Scores (Standardized 0–100 across 5 dimensions) */}
       <DimensionCardsGrid dimensions={risk.dimensions} />
 
-      {/* 5. Signal Relationships (HOW DOES THE SYSTEM ARRIVE AT THIS ASSESSMENT?) */}
+      {/* 5B. Phase 2 Demonstration: Localized Administrative District Peer Benchmark */}
+      <LocalizedPeerBenchmarkCard benchmark={risk.localized_benchmark} />
+
+      {/* 5C. Signal Relationships (HOW DOES THE SYSTEM ARRIVE AT THIS ASSESSMENT?) */}
       <DependencyGraphVisualizer components={risk.dependency_graph_components} />
 
       {/* 6. Disaggregated Signals (Rule-based Findings, AI Observations, Documentation Gaps, Informational Notes) */}
