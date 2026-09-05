@@ -28,6 +28,11 @@ export const WorkQueuePage: React.FC = () => {
       ml_observation_present: searchParams.has('ml_observation_present')
         ? searchParams.get('ml_observation_present') === 'true'
         : undefined,
+      source_completed: searchParams.has('source_completed')
+        ? searchParams.get('source_completed') === 'true'
+        : searchParams.get('ongoing') === 'true'
+        ? false
+        : undefined,
       minimum_coverage: searchParams.has('minimum_coverage')
         ? Number(searchParams.get('minimum_coverage'))
         : undefined,
@@ -53,6 +58,9 @@ export const WorkQueuePage: React.FC = () => {
     if (newFilters.mp_name) params.set('mp_name', newFilters.mp_name);
     if (newFilters.work_status) params.set('work_status', newFilters.work_status);
     if (newFilters.work_category) params.set('work_category', newFilters.work_category);
+    if (newFilters.source_completed !== undefined) {
+      params.set('source_completed', String(newFilters.source_completed));
+    }
     if (newFilters.ml_observation_present !== undefined) {
       params.set('ml_observation_present', String(newFilters.ml_observation_present));
     }
@@ -94,6 +102,28 @@ export const WorkQueuePage: React.FC = () => {
         onReset={handleReset}
         totalResults={data?.total ?? 0}
       />
+
+      {/* Active Ongoing Filter Callout */}
+      {filters.source_completed === false && (
+        <div className="flex items-center justify-between p-3 rounded-lg bg-[#EAF4FB] border border-[#BCE1F9] text-xs">
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#1268A8] shrink-0" />
+            <span className="font-semibold text-[#0B3D62]">
+              Active Filter: Ongoing Works
+            </span>
+            <span className="text-[#5F7183] hidden sm:inline">
+              — Displaying active in-progress works across Sanction, Vendor Identification, and Physical Inspection stages. Completed works excluded.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => updateFilters({ ...filters, source_completed: undefined, page: 1 })}
+            className="text-[#1268A8] hover:text-[#0B3D62] font-semibold underline cursor-pointer shrink-0 ml-2"
+          >
+            Show all works
+          </button>
+        </div>
+      )}
 
       {/* Main Table / State Container */}
       {isLoading ? (

@@ -2,6 +2,7 @@ import React from 'react';
 import { useDashboardSummary } from '../api/queries';
 import { DashboardHero } from '../components/dashboard/DashboardHero';
 import { ExecutiveKPIs } from '../components/dashboard/ExecutiveKPIs';
+import { OngoingWorksCard } from '../components/dashboard/OngoingWorksCard';
 import { PriorityDistributionChart } from '../components/dashboard/PriorityDistributionChart';
 import { TopPriorityQueuePreview } from '../components/dashboard/TopPriorityQueuePreview';
 import { WhatWeCheck } from '../components/dashboard/WhatWeCheck';
@@ -36,6 +37,9 @@ export const DashboardPage: React.FC = () => {
 
       {/* 2. Executive Numbers: Large Typography (32–42px) & Short Labels */}
       <ExecutiveKPIs summary={summary} />
+
+      {/* 2b. Ongoing Works Action Callout: Direct Entry Point to Ongoing Early Warning Queue */}
+      <OngoingWorksCard />
 
       {/* 3. Priority Overview: Single Clean Horizontal Bar & Compact Labels */}
       <PriorityDistributionChart summary={summary} />

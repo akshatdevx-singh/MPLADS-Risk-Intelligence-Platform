@@ -71,11 +71,50 @@ describe('Presentation Components', () => {
     expect(screen.queryByText(/fraud/i)).not.toBeInTheDocument();
   });
 
-  it('FutureOfficerReviewPanel renders disabled review actions', () => {
+  it('FutureOfficerReviewPanel renders disabled review actions including certificate generation', () => {
     render(<FutureOfficerReviewPanel />);
     expect(screen.getByText(/Future Backend Integration/i)).toBeInTheDocument();
     const btn = screen.getByText(/1. Record Valid Concern/i);
     expect(btn).toBeDisabled();
+    const certBtn = screen.getByRole('button', { name: /Generate Verification Certificate/i });
+    expect(certBtn).toBeDisabled();
+  });
+
+  it('OngoingWorksCard renders 23,081 ongoing works and link to ongoing queue', async () => {
+    const { OngoingWorksCard } = await import('../components/dashboard/OngoingWorksCard');
+    const { MemoryRouter } = await import('react-router-dom');
+    render(
+      <MemoryRouter>
+        <OngoingWorksCard />
+      </MemoryRouter>
+    );
+    expect(screen.getByText('23,081')).toBeInTheDocument();
+    expect(screen.getByText('Ongoing Works')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /View ongoing works/i });
+    expect(link).toHaveAttribute('href', '/works?source_completed=false');
+  });
+
+  it('WorkIdentityHeader renders ongoing vs completed lifecycle badge correctly', async () => {
+    const { WorkIdentityHeader } = await import('../components/detail/WorkIdentityHeader');
+    const ongoingMetadata = {
+      canonical_work_id: 'WS/TEST/001',
+      work_category: 'Roads',
+      work_status: 'Physical Inspection',
+      source_completed: false,
+      source_sanctioned: true,
+      source_expenditure: true,
+      evidence_image_available: false,
+    };
+    const { rerender } = render(<WorkIdentityHeader metadata={ongoingMetadata as any} />);
+    expect(screen.getByText('Ongoing Work (In Progress)')).toBeInTheDocument();
+
+    const completedMetadata = {
+      ...ongoingMetadata,
+      source_completed: true,
+      work_status: 'Work Completed',
+    };
+    rerender(<WorkIdentityHeader metadata={completedMetadata as any} />);
+    expect(screen.getByText('Completed Work')).toBeInTheDocument();
   });
 
   it('MethodologyFAQModal renders all 7 core institutional questions', async () => {

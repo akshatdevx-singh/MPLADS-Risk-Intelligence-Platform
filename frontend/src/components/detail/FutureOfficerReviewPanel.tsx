@@ -1,5 +1,5 @@
 import React from 'react';
-import { UserCheck, Lock } from 'lucide-react';
+import { UserCheck, Lock, FileText } from 'lucide-react';
 
 export const FutureOfficerReviewPanel: React.FC = () => {
   return (
@@ -22,7 +22,7 @@ export const FutureOfficerReviewPanel: React.FC = () => {
       </p>
 
       {/* Disabled Action Buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
         <button
           type="button"
           disabled
@@ -45,6 +45,16 @@ export const FutureOfficerReviewPanel: React.FC = () => {
           className="p-2.5 rounded-lg border border-slate-200 bg-white text-xs font-mono text-slate-400 text-center cursor-not-allowed opacity-60 shadow-2xs"
         >
           3. Escalate for Field Inspection
+        </button>
+
+        <button
+          type="button"
+          disabled
+          className="p-2.5 rounded-lg border border-slate-200 bg-white text-xs font-mono text-slate-400 text-center cursor-not-allowed opacity-60 shadow-2xs flex items-center justify-center gap-1.5"
+          title="Verification certificates will be available in future production integration"
+        >
+          <FileText size={13} />
+          <span>Generate Verification Certificate</span>
         </button>
       </div>
 

@@ -34,6 +34,15 @@ export const WorkIdentityHeader: React.FC<WorkIdentityHeaderProps> = ({ metadata
             <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
               Status: {metadata.work_status || 'Unspecified'}
             </span>
+            {metadata.source_completed ? (
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Completed Work
+              </span>
+            ) : (
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                Ongoing Work (In Progress)
+              </span>
+            )}
           </div>
 
           <h1 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">

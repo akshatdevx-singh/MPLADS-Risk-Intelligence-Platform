@@ -93,6 +93,9 @@ export const WorkFilterBar: React.FC<WorkFilterBarProps> = ({
       case 'all':
         onChange(base);
         break;
+      case 'ongoing':
+        onChange({ ...base, source_completed: false });
+        break;
       case 'serious':
         onChange({ ...base, priority_band: 'SERIOUS' });
         break;
@@ -118,8 +121,11 @@ export const WorkFilterBar: React.FC<WorkFilterBarProps> = ({
           !filters.priority_band &&
           filters.ml_observation_present === undefined &&
           filters.minimum_coverage === undefined &&
-          filters.maximum_coverage === undefined
+          filters.maximum_coverage === undefined &&
+          filters.source_completed === undefined
         );
+      case 'ongoing':
+        return filters.source_completed === false;
       case 'serious':
         return filters.priority_band === 'SERIOUS';
       case 'high':
@@ -139,6 +145,7 @@ export const WorkFilterBar: React.FC<WorkFilterBarProps> = ({
     filters.priority_band ||
     filters.evidence_strength ||
     filters.ml_observation_present !== undefined ||
+    filters.source_completed !== undefined ||
     filters.minimum_coverage !== undefined ||
     filters.maximum_coverage !== undefined ||
     filters.state ||
@@ -164,6 +171,17 @@ export const WorkFilterBar: React.FC<WorkFilterBarProps> = ({
           }`}
         >
           All Works
+        </button>
+        <button
+          type="button"
+          onClick={() => handlePresetSelect('ongoing')}
+          className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
+            isPresetActive('ongoing')
+              ? 'bg-[#0B3D62] text-white border-[#0B3D62] font-semibold shadow-xs'
+              : 'bg-[#F4F7FA] text-[#17212B] border-[#D7E1EA] hover:bg-[#EAF4FB]'
+          }`}
+        >
+          Ongoing Works
         </button>
         <button
           type="button"
@@ -350,6 +368,34 @@ export const WorkFilterBar: React.FC<WorkFilterBarProps> = ({
               <option value="">All Works</option>
               <option value="true">With AI Observation</option>
               <option value="false">Without AI Observation</option>
+            </select>
+          </div>
+
+          {/* Work Lifecycle Status */}
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+              Work Lifecycle
+            </label>
+            <select
+              value={
+                filters.source_completed === undefined
+                  ? ''
+                  : filters.source_completed === false
+                  ? 'ongoing'
+                  : 'completed'
+              }
+              onChange={(e) => {
+                const val = e.target.value;
+                handleFieldChange(
+                  'source_completed',
+                  val === '' ? undefined : val === 'completed'
+                );
+              }}
+              className="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs text-slate-800 focus:outline-hidden focus:border-sky-500 cursor-pointer"
+            >
+              <option value="">All Lifecycles</option>
+              <option value="ongoing">Ongoing Works Only (source_completed=false)</option>
+              <option value="completed">Completed Works Only (source_completed=true)</option>
             </select>
           </div>
 

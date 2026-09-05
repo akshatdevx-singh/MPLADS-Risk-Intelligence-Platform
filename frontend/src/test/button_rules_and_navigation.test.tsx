@@ -63,6 +63,13 @@ describe('Button Rule & Comprehensive Interaction Verification', () => {
       />
     );
 
+    // Click [Ongoing Works] preset
+    const ongoingChip = screen.getByRole('button', { name: /Ongoing Works/i });
+    fireEvent.click(ongoingChip);
+    expect(onChange).toHaveBeenCalledWith(
+      expect.objectContaining({ source_completed: false, page: 1 })
+    );
+
     // Click [High Priority] preset
     const highChip = screen.getByRole('button', { name: /High Priority/i });
     fireEvent.click(highChip);
