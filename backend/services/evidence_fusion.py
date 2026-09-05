@@ -74,6 +74,8 @@ CORROBORATING_PAIRS: List[Tuple[str, str]] = [
     ("ML_ANOMALY", "FINANCIAL_BENCHMARK"),
     ("ML_ANOMALY", "VENDOR_CONCENTRATION"),
     ("STATUS_CONSISTENCY", "ACTIVITY_STALL"),
+    ("ML_ANOMALY", "FINANCIAL_UTILISATION"),
+    ("ML_ANOMALY", "ACTIVITY_STALL"),
 ]
 
 FAMILY_REGISTRY_ORDER: Dict[str, int] = {
@@ -188,7 +190,7 @@ def determine_dimension_availability(
         "Compliance": s_sanc,
         "Operational": True,
         "Relationship": s_exp,
-        "Evidence": s_comp,
+        "Evidence": False,
     }
 
 

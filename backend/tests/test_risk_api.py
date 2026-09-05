@@ -22,8 +22,9 @@ import pandas as pd
 from fastapi.testclient import TestClient
 from backend.main import app
 from backend.services.risk_repository import repository, RiskIntelligenceRepository
+from pathlib import Path
 
-BASE_DIR = r"c:\Users\user\Desktop\MPLAD"
+BASE_DIR = str(Path(__file__).resolve().parents[2])
 FEATURES_DIR = os.path.join(BASE_DIR, "data", "features")
 
 

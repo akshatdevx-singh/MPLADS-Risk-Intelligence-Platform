@@ -1,6 +1,6 @@
 import React from 'react';
 import type { DimensionScoreDetail } from '../../api/types';
-import { DollarSign, FileCheck, Activity, Users, FileText, AlertCircle } from 'lucide-react';
+import { IndianRupee, FileCheck, Activity, Users, FileText, AlertCircle } from 'lucide-react';
 
 interface DimensionCardsGridProps {
   dimensions: Record<string, DimensionScoreDetail>;
@@ -11,7 +11,7 @@ export const DimensionCardsGrid: React.FC<DimensionCardsGridProps> = ({ dimensio
     string,
     { label: string; icon: React.FC<{ size?: number; className?: string }> }
   > = {
-    Financial: { label: 'Financial', icon: DollarSign },
+    Financial: { label: 'Financial', icon: IndianRupee },
     Compliance: { label: 'Compliance', icon: FileCheck },
     Operational: { label: 'Operational', icon: Activity },
     Relationship: { label: 'Relationship', icon: Users },
@@ -40,11 +40,10 @@ export const DimensionCardsGrid: React.FC<DimensionCardsGridProps> = ({ dimensio
           return (
             <div
               key={dimKey}
-              className={`p-4 rounded-xl border flex flex-col justify-between transition-colors ${
-                isAvailable
-                  ? 'bg-white border-[#D7E1EA] shadow-xs'
-                  : 'bg-[#F4F7FA] border-dashed border-[#C4D2DF]'
-              }`}
+              className={`p-4 rounded-xl border flex flex-col justify-between transition-colors ${isAvailable
+                ? 'bg-white border-[#D7E1EA] shadow-xs'
+                : 'bg-[#F4F7FA] border-dashed   border-[#C4D2DF]'
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-1 mb-2">

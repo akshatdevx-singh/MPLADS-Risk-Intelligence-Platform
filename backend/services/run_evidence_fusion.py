@@ -14,6 +14,7 @@ import time
 import json
 import argparse
 from collections import defaultdict
+from typing import Optional
 import pandas as pd
 import numpy as np
 
@@ -24,11 +25,13 @@ from backend.services.evidence_fusion import (
 
 
 def run_fusion_pipeline(
-    base_dir: str = r"c:\Users\user\Desktop\MPLAD",
+    base_dir: Optional[str] = None,
     limit: Optional[int] = None,
     save_detail_json: bool = True,
 ) -> None:
     """Executes full risk fusion across works_master.csv and exports outputs."""
+    if base_dir is None:
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
     t_start = time.time()
     print("=" * 70)
     print("STAGE 5B: EVIDENCE FUSION & RISK PROFILE GENERATION")

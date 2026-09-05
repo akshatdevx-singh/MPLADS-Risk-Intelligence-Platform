@@ -33,8 +33,9 @@ from backend.services.evidence_fusion import (
     get_recommended_action,
     fuse_work_risk,
 )
+from pathlib import Path
 
-BASE_DIR = r"c:\Users\user\Desktop\MPLAD"
+BASE_DIR = str(Path(__file__).resolve().parents[2])
 FEATURES_DIR = os.path.join(BASE_DIR, "data", "features")
 
 
