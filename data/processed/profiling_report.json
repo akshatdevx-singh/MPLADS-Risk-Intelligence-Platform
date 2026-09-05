@@ -1,0 +1,97 @@
+{
+  "reports": [
+    {
+      "dataset_name": "Works Sanctioned",
+      "total_raw_rows_read": 22001,
+      "footer_rows_removed": 1,
+      "valid_records_count": 22000,
+      "malformed_rows_count": 0,
+      "work_ids_extracted_count": 22000,
+      "work_id_extraction_success_rate": 100.0,
+      "unique_canonical_work_ids": 22000,
+      "missing_fields_summary": {},
+      "date_parsing_errors": 0,
+      "amount_parsing_errors": 0,
+      "malformed_rows": []
+    },
+    {
+      "dataset_name": "Expenditure",
+      "total_raw_rows_read": 6001,
+      "footer_rows_removed": 1,
+      "valid_records_count": 6000,
+      "malformed_rows_count": 0,
+      "work_ids_extracted_count": 6000,
+      "work_id_extraction_success_rate": 100.0,
+      "unique_canonical_work_ids": 4719,
+      "missing_fields_summary": {},
+      "date_parsing_errors": 0,
+      "amount_parsing_errors": 0,
+      "malformed_rows": []
+    },
+    {
+      "dataset_name": "Works Completed",
+      "total_raw_rows_read": 3001,
+      "footer_rows_removed": 1,
+      "valid_records_count": 3000,
+      "malformed_rows_count": 0,
+      "work_ids_extracted_count": 3000,
+      "work_id_extraction_success_rate": 100.0,
+      "unique_canonical_work_ids": 3000,
+      "missing_fields_summary": {
+        "evidence_image": 1233
+      },
+      "date_parsing_errors": 0,
+      "amount_parsing_errors": 3,
+      "malformed_rows": []
+    },
+    {
+      "dataset_name": "Allocated Limit for Honble MPs",
+      "total_raw_rows_read": 544,
+      "footer_rows_removed": 1,
+      "valid_records_count": 543,
+      "malformed_rows_count": 0,
+      "work_ids_extracted_count": 0,
+      "work_id_extraction_success_rate": 0.0,
+      "unique_canonical_work_ids": 0,
+      "missing_fields_summary": {},
+      "date_parsing_errors": 0,
+      "amount_parsing_errors": 1,
+      "malformed_rows": []
+    },
+    {
+      "dataset_name": "Amount consented for Calamity",
+      "total_raw_rows_read": 13,
+      "footer_rows_removed": 1,
+      "valid_records_count": 12,
+      "malformed_rows_count": 0,
+      "work_ids_extracted_count": 0,
+      "work_id_extraction_success_rate": 0.0,
+      "unique_canonical_work_ids": 0,
+      "missing_fields_summary": {},
+      "date_parsing_errors": 0,
+      "amount_parsing_errors": 0,
+      "malformed_rows": []
+    }
+  ],
+  "entities": {
+    "unique_mps_allocated": 543,
+    "unique_mps_sanctioned": 425,
+    "unique_constituencies_allocated": 542,
+    "unique_constituencies_sanctioned": 425,
+    "unique_vendors": 3409
+  },
+  "overlaps": {
+    "sanctioned_and_completed": 3000,
+    "sanctioned_and_expenditure": 638,
+    "expenditure_and_completed": 3,
+    "all_three": 3,
+    "union_work_ids": 26081
+  },
+  "saved_files": {
+    "works_sanctioned": "C:\\Users\\user\\Desktop\\MPLAD\\data\\processed\\works_sanctioned_cleaned.csv",
+    "expenditure": "C:\\Users\\user\\Desktop\\MPLAD\\data\\processed\\expenditure_cleaned.csv",
+    "works_completed": "C:\\Users\\user\\Desktop\\MPLAD\\data\\processed\\works_completed_cleaned.csv",
+    "allocated_limits": "C:\\Users\\user\\Desktop\\MPLAD\\data\\processed\\allocated_limits_cleaned.csv",
+    "calamity_consents": "C:\\Users\\user\\Desktop\\MPLAD\\data\\processed\\calamity_consents_cleaned.csv"
+  }
+}

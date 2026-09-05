@@ -1,0 +1,106 @@
+{
+  "pipeline_version": "Stage 5B v1.0",
+  "methodology_reference": "data/methodology/STAGE_5A_EVIDENCE_FUSION_METHODOLOGY_v1.2.md",
+  "timestamp": "2026-09-04 20:53:53",
+  "total_canonical_works": 26081,
+  "unique_work_ids": 26081,
+  "priority_distribution": {
+    "mean": 31.22,
+    "median": 33.23,
+    "min": 0.0,
+    "max": 79.0
+  },
+  "priority_bands": {
+    "LOW": 11914,
+    "MODERATE": 10401,
+    "HIGH": 3435,
+    "SERIOUS": 331
+  },
+  "priority_bands_pct": {
+    "LOW": 45.68,
+    "MODERATE": 39.88,
+    "HIGH": 13.17,
+    "SERIOUS": 1.27
+  },
+  "evidence_strength": {
+    "MODERATE": 12277,
+    "LIMITED": 9749,
+    "STRONG": 3912,
+    "NONE": 143
+  },
+  "evidence_strength_pct": {
+    "MODERATE": 47.07,
+    "LIMITED": 37.38,
+    "STRONG": 15.0,
+    "NONE": 0.55
+  },
+  "data_coverage": {
+    "20.0%": 18365,
+    "40.0%": 5311,
+    "60.0%": 2402,
+    "80.0%": 3
+  },
+  "data_coverage_pct": {
+    "20.0%": 70.42,
+    "40.0%": 20.36,
+    "60.0%": 9.21,
+    "80.0%": 0.01
+  },
+  "recommended_actions": {
+    "Monitor": 11914,
+    "Request clarification (with signal details)": 10147,
+    "Data completion + targeted verification": 3644,
+    "Request clarification": 254,
+    "Prioritize field verification (expedited)": 122
+  },
+  "recommended_actions_pct": {
+    "Monitor": 45.68,
+    "Request clarification (with signal details)": 38.91,
+    "Data completion + targeted verification": 13.97,
+    "Request clarification": 0.97,
+    "Prioritize field verification (expedited)": 0.47
+  },
+  "dimension_statistics": {
+    "financial_score": {
+      "assessed_count": 26081,
+      "unassessed_count": 0,
+      "mean": 21.12,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 100.0
+    },
+    "compliance_score": {
+      "assessed_count": 22000,
+      "unassessed_count": 4081,
+      "mean": 33.31,
+      "median": 40.5,
+      "min": 0.0,
+      "max": 100.0
+    },
+    "operational_score": {
+      "assessed_count": 26081,
+      "unassessed_count": 0,
+      "mean": 46.07,
+      "median": 63.0,
+      "min": 0.0,
+      "max": 63.0
+    },
+    "relationship_score": {
+      "assessed_count": 4719,
+      "unassessed_count": 21362,
+      "mean": 22.37,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 63.0
+    },
+    "evidence_score": {
+      "assessed_count": 3000,
+      "unassessed_count": 23081,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "ml_observation_present_count": 2647
+}

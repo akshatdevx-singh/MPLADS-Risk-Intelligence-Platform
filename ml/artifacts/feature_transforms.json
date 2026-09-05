@@ -1,0 +1,53 @@
+{
+  "cohort_a_sanctioned": {
+    "features": [
+      {
+        "output_name": "log_sanction_amount",
+        "source_column": "sanction_amount",
+        "transform": "log1p",
+        "formula": "numpy.log1p(sanction_amount)"
+      },
+      {
+        "output_name": "sanction_delay_days",
+        "source_column": "sanction_delay_days",
+        "transform": "none",
+        "formula": "sanction_delay_days (raw value, no transform)"
+      },
+      {
+        "output_name": "signed_log_cost_deviation_pct",
+        "source_column": "cost_deviation_percentage",
+        "transform": "signed_log",
+        "formula": "sign(cost_deviation_percentage) * log1p(abs(cost_deviation_percentage))"
+      }
+    ]
+  },
+  "cohort_b_expenditure": {
+    "features": [
+      {
+        "output_name": "log_total_fund_disbursed",
+        "source_column": "total_fund_disbursed",
+        "transform": "log1p",
+        "formula": "numpy.log1p(total_fund_disbursed)"
+      },
+      {
+        "output_name": "log_payment_record_count",
+        "source_column": "payment_record_count",
+        "transform": "log1p",
+        "formula": "numpy.log1p(payment_record_count)"
+      },
+      {
+        "output_name": "log_vendor_work_count",
+        "source_column": "vendor_work_count",
+        "transform": "log1p",
+        "formula": "numpy.log1p(vendor_work_count)"
+      },
+      {
+        "output_name": "last_expenditure_age_days",
+        "source_column": "last_expenditure_date",
+        "transform": "date_diff",
+        "formula": "(REFERENCE_DATE - last_expenditure_date).days",
+        "note": "Derived at runtime using configurable REFERENCE_DATE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "reference_date": "2026-09-04",
+  "signal_threshold_percentile": 10,
+  "total_works_in_master": 26081,
+  "cohort_a_sanctioned": {
+    "total_sanctioned": 22000,
+    "eligible_scored": 21955,
+    "not_scorable": 45,
+    "model_anomaly_label_minus1": 5481,
+    "model_anomaly_label_plus1": 16474,
+    "ml_signals_emitted": 2196,
+    "score_min": -0.24928622710707282,
+    "score_max": 0.08694968140479797,
+    "score_median": 0.03659736505356054,
+    "score_mean": 0.021908348911692712,
+    "score_std": 0.049126946665078754,
+    "severity_counts": {
+      "MEDIUM": 1099,
+      "HIGH": 876,
+      "VERY_HIGH": 221
+    }
+  },
+  "cohort_b_expenditure": {
+    "total_expenditure": 4719,
+    "eligible_scored": 4719,
+    "not_scorable": 0,
+    "model_anomaly_label_minus1": 859,
+    "model_anomaly_label_plus1": 3860,
+    "ml_signals_emitted": 472,
+    "score_min": -0.2114760348184671,
+    "score_max": 0.13976177567257636,
+    "score_median": 0.07040106377705735,
+    "score_mean": 0.0566648509050017,
+    "score_std": 0.07138681299973935,
+    "severity_counts": {
+      "MEDIUM": 232,
+      "HIGH": 192,
+      "VERY_HIGH": 48
+    }
+  },
+  "overlap_a_b_count": 637,
+  "total_ml_signals_emitted": 2668,
+  "total_scores_rows": 26719
+}

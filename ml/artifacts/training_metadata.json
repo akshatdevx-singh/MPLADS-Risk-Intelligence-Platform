@@ -1,0 +1,49 @@
+{
+  "model_type": "IsolationForest",
+  "model_version": "isolation_forest_v1",
+  "scikit_learn_version": "1.9.0",
+  "numpy_version": "2.5.2",
+  "reference_date": "2026-09-04",
+  "signal_emission_threshold_percentile": 10,
+  "training_timestamp": "2026-09-04T13:26:47.756698Z",
+  "global_parameters": {
+    "n_estimators": 200,
+    "contamination": "auto",
+    "max_samples": "auto",
+    "max_features": 1.0,
+    "random_state": 42,
+    "n_jobs": -1
+  },
+  "cohorts": {
+    "sanctioned": {
+      "n_samples": 21955,
+      "n_features": 3,
+      "features": [
+        "log_sanction_amount",
+        "sanction_delay_days",
+        "signed_log_cost_deviation_pct"
+      ],
+      "transforms": {
+        "log_sanction_amount": "log1p(sanction_amount)",
+        "sanction_delay_days": "no transform (raw value)",
+        "signed_log_cost_deviation_pct": "sign(cost_deviation_percentage) * log1p(abs(cost_deviation_percentage))"
+      }
+    },
+    "expenditure": {
+      "n_samples": 4719,
+      "n_features": 4,
+      "features": [
+        "log_total_fund_disbursed",
+        "log_payment_record_count",
+        "log_vendor_work_count",
+        "last_expenditure_age_days"
+      ],
+      "transforms": {
+        "log_total_fund_disbursed": "log1p(total_fund_disbursed)",
+        "log_payment_record_count": "log1p(payment_record_count)",
+        "log_vendor_work_count": "log1p(vendor_work_count)",
+        "last_expenditure_age_days": "(REFERENCE_DATE - last_expenditure_date).days [REFERENCE_DATE=2026-09-04]"
+      }
+    }
+  }
+}

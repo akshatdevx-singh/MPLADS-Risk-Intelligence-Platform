@@ -1,0 +1,38 @@
+{
+  "total_works_evaluated": 26081,
+  "works_with_at_least_one_signal": 26063,
+  "works_with_zero_signals": 18,
+  "total_signals_generated": 47236,
+  "works_with_multiple_independent_categories": 16504,
+  "signals_by_category": {
+    "OPERATIONAL": "22651",
+    "TIMELINE": "10938",
+    "PEER_COST": "7567",
+    "STATUS_SYNC": "2675",
+    "RELATIONSHIP": "1775",
+    "EVIDENCE": "1233",
+    "FINANCIAL": "344",
+    "DATA_QUALITY": "53"
+  },
+  "signals_by_severity": {
+    "HIGH": "23426",
+    "MEDIUM": "12691",
+    "LOW": "6002",
+    "VERY_HIGH": "5076",
+    "INFO": "41"
+  },
+  "signals_by_type": {
+    "SANCTIONED_WITHOUT_ACTIVITY": "17935",
+    "SANCTION_DELAY_OBSERVATION": "10897",
+    "PEER_COST_DEVIATION": "7567",
+    "EXPENDITURE_WITHOUT_COMPLETION": "4716",
+    "STATUS_SYNC_OBSERVATION": "2675",
+    "REPEATED_VENDOR_ENGAGEMENT": "1775",
+    "EVIDENCE_IMAGE_UNAVAILABLE": "1233",
+    "HIGH_UTILISATION": "292",
+    "MISSING_DESCRIPTION": "53",
+    "COMPLETION_AMOUNT_MISMATCH": "52",
+    "SAME_DAY_SANCTION_OBSERVATION": "41"
+  },
+  "signals_output_file": "C:\\Users\\user\\Desktop\\MPLAD\\data\\features\\monitoring_signals.csv"
+}
